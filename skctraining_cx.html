@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Insight Analytics</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; color: #333; }
+    h1 { color: #0b5fa5; }
+    h2 { color: #444; margin-top: 30px; }
+    .highlight { background: #eef6fb; padding: 15px; border-left: 4px solid #0b5fa5; margin-bottom: 20px; }
+    .price-box { border: 2px solid #0b5fa5; padding: 15px; margin: 20px 0; border-radius: 8px; }
+    .code-block { background: #f4f4f4; padding: 15px; border-radius: 6px; font-family: monospace; white-space: pre; overflow-x: auto; }
+    footer { margin-top: 40px; font-size: 0.9em; color: #555; }
+  </style>
+</head>
+<body>
+
+  <h1>Customer Insight Analytics:<br>Membangun Analisis Kepuasan dan Loyalitas Pelanggan yang Mendalam</h1>
+  <h3><em>Praktik langsung dengan SQLite, R, dan Python</em></h3>
+
+  <div class="highlight">
+    <p>
+      Bagaimana perusahaan bisa memahami pelanggan lebih dalam?  
+      R punya kekuatan di statistik dan visualisasi, sementara Python unggul di integrasi, otomasi, dan machine learning.  
+      Dengan menguasai keduanya, Anda tidak hanya bisa menganalisis data, tetapi juga menyiapkan pipeline yang siap dipakai untuk aplikasi nyata.  
+    </p>
+    <p>
+      Dalam workshop ini, kita akan belajar bagaimana SQLite sebagai database sederhana dapat menjadi sumber data bersama,  
+      lalu diolah dengan Python, divisualisasikan dengan R, dan dipahami sebagai insight bisnis yang siap digunakan.  
+    </p>
+  </div>
+
+  <h2>Detail Acara</h2>
+  <ul>
+    <li><strong>Tanggal:</strong> Sabtu, 20 September 2025</li>
+    <li><strong>Waktu:</strong> 09.00 – 12.00 WIB (online via Zoom)</li>
+    <li><strong>Pembicara:</strong> Unung Istopo H. (Data Scientist, Enciety Business Consult)</li>
+  </ul>
+
+  <div class="price-box">
+    <h2>Skema Harga</h2>
+    <ul>
+      <li><strong>Individual:</strong> Rp250.000</li>
+      <li><strong>Early Bird:</strong> Rp200.000 (pendaftaran sebelum 10 Sept 2025)</li>
+      <li><strong>Corporate Pack (≥5 peserta):</strong> Rp175.000/orang</li>
+    </ul>
+    <p><em>Setiap peserta mendapatkan e-certificate, eBook, dan sesi konsultasi.</em></p>
+  </div>
+
+  <h2>Di workshop ini, kamu akan belajar bagaimana:</h2>
+  <ul>
+    <li>Memanfaatkan SQLite sebagai sumber data fleksibel.</li>
+    <li>Mengolah, membersihkan, dan menyiapkan data survey pelanggan.</li>
+    <li>Menghitung dan menganalisis indikator kepuasan pelanggan: <strong>NPS, CSI, CLI</strong>.</li>
+    <li>Memvisualisasikan hasil analisis dengan Python dan R.</li>
+    <li>Membuat insight yang bisa langsung dipakai untuk strategi bisnis dan layanan pelanggan.</li>
+  </ul>
+
+  <h2>Kurikulum & Studi Kasus</h2>
+  <ol>
+    <li>Pengenalan SQLite untuk survey pelanggan</li>
+    <li>Loading & wrangling data survey dengan Python</li>
+    <li>Menghitung NPS, CSI, CLI dengan Python</li>
+    <li>Analisis & visualisasi hasil survey dengan R</li>
+    <li>Mengintegrasikan Python & R di JupyterLab</li>
+    <li>Diskusi studi kasus: rekomendasi strategi berdasarkan hasil analisis</li>
+  </ol>
+
+  <h2>Contoh Script Jupyter Notebook</h2>
+
+  <h3>Python: Hitung NPS, CSI, CLI</h3>
+  <div class="code-block">
+import sqlite3, pandas as pd
+
+conn = sqlite3.connect("customer_survey.db")
+df = pd.read_sql_query("SELECT customer_id, date, nps_score, csi_score, cli_score FROM survey_responses", conn)
+
+def categorize_nps(score):
+    if score >= 9: return "Promoter"
+    elif score >= 7: return "Passive"
+    else: return "Detractor"
+
+df["nps_group"] = df["nps_score"].apply(categorize_nps)
+summary = df["nps_group"].value_counts(normalize=True) * 100
+nps = summary.get("Promoter",0) - summary.get("Detractor",0)
+
+df["csi_top2"] = df["csi_score"].apply(lambda x: 1 if x >= 6 else 0)
+csi = df["csi_top2"].mean() * 100
+cli = df["cli_score"].mean()
+
+print("NPS:", round(nps,1))
+print("CSI:", round(csi,1), "%")
+print("CLI:", round(cli,2))
+  </div>
+
+  <h3>R: Visualisasi Distribusi NPS</h3>
+  <div class="code-block">
+library(DBI); library(RSQLite); library(dplyr); library(ggplot2)
+con <- dbConnect(SQLite(), "customer_survey.db")
+
+df <- dbGetQuery(con, "SELECT customer_id, date, nps_score, csi_score, cli_score FROM survey_responses")
+df <- df %>% mutate(nps_group = case_when(
+  nps_score >= 9 ~ "Promoter",
+  nps_score >= 7 ~ "Passive",
+  TRUE ~ "Detractor"
+))
+
+ggplot(df, aes(x=nps_score)) +
+  geom_histogram(binwidth=1, fill="#0b5fa5", color="white") +
+  labs(title="Distribusi Skor NPS", x="Skor NPS (0-10)", y="Jumlah Responden") +
+  theme_minimal()
+  </div>
+
+  <footer>
+    <p><strong>Kontak & Pendaftaran:</strong><br>
+    WhatsApp: +62.813.5735.7052<br>
+    Email: secretary@enciety.com</p>
+    <p>Acara ini dipersembahkan oleh <strong>Enciety Business Consult (eBC)</strong> dan <strong>Surabaya Knowledge Center (SKC)</strong>.</p>
+  </footer>
+</body>
+</html>
